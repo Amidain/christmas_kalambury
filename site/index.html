@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalambury</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ostrzeżenia globalne (np. brak sessionStorage NFR-08, błąd wczytania haseł NFR-09) -->
+  <div id="banner" class="banner" role="status" aria-live="polite" hidden></div>
+
+  <!-- ===================== WIDOK GRY ===================== -->
+  <main id="game-view" class="view" aria-label="Gra">
+    <header class="app-header">
+      <h1 class="app-title">KALAMBURY</h1>
+      <button id="finish-game" type="button" class="btn btn-secondary">Zakończ grę</button>
+    </header>
+
+    <!-- Drużyny: dodawanie (faza przygotowania) + tablica wyników -->
+    <section class="teams" aria-labelledby="teams-heading">
+      <h2 id="teams-heading">Drużyny</h2>
+      <form id="add-team-form" class="add-team">
+        <label for="team-name" class="visually-hidden">Nazwa drużyny</label>
+        <input id="team-name" name="team-name" type="text" maxlength="30"
+               autocomplete="off" placeholder="Nazwa drużyny" />
+        <button id="add-team" type="submit" class="btn">Dodaj drużynę</button>
+      </form>
+      <p id="team-error" class="error" role="alert" hidden></p>
+      <ul id="scoreboard" class="scoreboard" aria-label="Tablica wyników"></ul>
+    </section>
+
+    <!-- Runda: czas, hasło, losowanie -->
+    <section class="round" aria-labelledby="round-heading">
+      <h2 id="round-heading" class="visually-hidden">Runda</h2>
+
+      <fieldset id="duration" class="duration">
+        <legend>Czas rundy</legend>
+        <!-- przyciski 2/3/4 min wstawia ui.js -->
+      </fieldset>
+
+      <div id="timer" class="timer" role="timer" aria-live="off">0:00</div>
+      <p id="time-up" class="time-up" role="alert" hidden>Koniec czasu!</p>
+
+      <div id="word" class="word" aria-live="polite"></div>
+      <button id="toggle-word" type="button" class="btn btn-secondary">Ukryj hasło</button>
+
+      <button id="draw-word" type="button" class="btn btn-primary">Wygeneruj nowe hasło</button>
+      <p id="pool-message" class="pool-message" role="status" hidden></p>
+    </section>
+
+    <!-- Kto zgadł? -->
+    <section class="guessing" aria-labelledby="guessing-heading">
+      <h2 id="guessing-heading">Kto zgadł?</h2>
+      <ul id="guess-buttons" class="guess-buttons"></ul>
+      <button id="no-one-guessed" type="button" class="btn">Nikt nie zgadł</button>
+      <button id="undo-award" type="button" class="btn btn-secondary">Cofnij ostatni punkt</button>
+    </section>
+
+    <footer class="app-footer">
+      <label class="sound-toggle">
+        <input id="sound-toggle" type="checkbox" checked /> Dźwięk
+      </label>
+    </footer>
+  </main>
+
+  <!-- ===================== WIDOK PODSUMOWANIA ===================== -->
+  <main id="summary-view" class="view" aria-label="Podsumowanie" hidden>
+    <h1 class="app-title">KONIEC GRY</h1>
+    <ol id="ranking" class="ranking" aria-label="Ranking drużyn"></ol>
+    <button id="new-game" type="button" class="btn btn-primary">Nowa gra</button>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
