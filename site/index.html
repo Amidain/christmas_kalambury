@@ -8,7 +8,10 @@
 </head>
 <body>
   <!-- Ostrzeżenia globalne (np. brak sessionStorage NFR-08, błąd wczytania haseł NFR-09) -->
-  <div id="banner" class="banner" role="status" aria-live="polite" hidden></div>
+  <div id="banner" class="banner" role="status" aria-live="polite" hidden>
+    <span id="banner-text"></span>
+    <button id="retry-words" type="button" class="btn btn-secondary" hidden>Spróbuj ponownie</button>
+  </div>
 
   <!-- ===================== WIDOK GRY ===================== -->
   <main id="game-view" class="view" aria-label="Gra">
