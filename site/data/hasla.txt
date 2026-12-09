@@ -1,0 +1,23 @@
+# Hasła testowe do kalambur (10-20 pozycji na czas budowy i testów).
+# Docelową listę dostarcza właściciel (H1) i podmienia ten plik bez zmian w kodzie.
+# Format: jedno hasło na linię; puste linie i linie z # są pomijane.
+
+# Święta
+bałwan
+choinka
+święty mikołaj
+lepienie pierogów
+pierwsza gwiazdka
+renifer
+bombka na choinkę
+kolęda
+łańcuch na choinkę
+prezenty pod choinką
+
+# Różne
+jazda na łyżwach
+mycie zębów
+gra w szachy
+odkurzanie dywanu
+parasol na wietrze
+żyrafa w zoo
