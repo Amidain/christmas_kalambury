@@ -1,0 +1,262 @@
+/* pixel-theme.css — świąteczna warstwa pixel art nakładana PO styles.css.
+   Zawiera tylko wygląd (tło, śnieg, ramki, font, kolory). Logika i układ bez zmian.
+   Wartości oznaczone /* ADJUST */ można kręcić po obejrzeniu podglądu. */
+
+/* ===================== FONT (self-hosted Pixelify Sans, OFL) ===================== */
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("assets/fonts/static/PixelifySans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("assets/fonts/static/PixelifySans-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("assets/fonts/static/PixelifySans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("assets/fonts/static/PixelifySans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Pixelowy font dla elementów „ekspozycyjnych". Drobny tekst pomocniczy zostaje
+   w systemowym foncie dla czytelności. */
+.app-title,
+h1, h2,
+.btn,
+.timer,
+.word,
+.duration legend,
+.team-name, .team-score,
+.ranking,
+.time-up,
+.sound-toggle {
+  font-family: "Pixelify Sans", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* ===================== SCENA: niebo + panorama + śnieg ===================== */
+/* Nocne niebo jako gradient — bez assetu. */
+html, body {
+  background: radial-gradient(120% 80% at 50% 0%, #163a52 0%, #0b1d2a 55%, #081520 100%);
+}
+
+/* Panorama miasteczka na dole ekranu (assets/bg/skyline.png, 128x64, kafelkowana poziomo). */
+body::before {
+  content: "";
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 160px;                 /* ADJUST: wysokość pasa panoramy */
+  background-image: url("assets/bg/skyline.png");
+  background-repeat: repeat-x;
+  background-position: bottom center;
+  background-size: auto 160px;   /* skalowanie 128x64 → chunky piksele */
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.95;
+}
+
+/* Padający śnieg — czyste CSS (kwadratowe pixelowe płatki jako SVG data-URI). */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  /* Trzy warstwy płatków: mały (3px), średni (4px), duży (6px) — każdy w osobnym
+     kafelku, 1 płatek na kafelek. Większe płatki = rzadsze i szybsze (paralaksa). */
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='64'%20height='64'%3E%3Crect%20x='30'%20y='20'%20width='3'%20height='3'%20fill='%23f4f9ff'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='90'%20height='90'%3E%3Crect%20x='44'%20y='30'%20width='4'%20height='4'%20fill='%23f4f9ff'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='130'%20height='130'%3E%3Crect%20x='60'%20y='40'%20width='6'%20height='6'%20fill='%23f4f9ff'/%3E%3C/svg%3E");
+  background-repeat: repeat, repeat, repeat;
+  background-size: 64px 64px, 90px 90px, 130px 130px; /* ADJUST: większy = rzadszy */
+  image-rendering: pixelated;
+  animation: snow-fall 4s linear infinite; /* ADJUST: mniej = szybciej */
+  z-index: 2;                    /* śnieg przed dekoracjami, za treścią */
+}
+@keyframes snow-fall {
+  /* Każda warstwa opada o pełną wysokość swojego kafelka = bezszwowa pętla.
+     Różne wysokości → różne prędkości (mały wolno, duży szybko). */
+  to { background-position: 0 64px, 0 90px, 0 130px; }
+}
+
+/* Szacunek dla preferencji ograniczenia animacji (NFR). */
+@media (prefers-reduced-motion: reduce) {
+  body::after { animation: none; }
+}
+
+/* Treść nad sceną + półprzezroczysty panel dla kontrastu tekstu. */
+.view {
+  position: relative;
+  z-index: 3;
+  background: rgba(8, 21, 32, 0.72);
+  border: 2px solid #1c4b66;
+  padding-bottom: 180px; /* miejsce, by treść nie zderzała się z panoramą na dole */
+}
+
+/* ===================== RAMKI PIXEL ART (border-image 9-slice) ===================== */
+/* Domyślny przycisk: drewniana ramka btn-wood.png (146x170) ze śniegiem i holly.
+   Grube cięcia zachowują narożniki; fill = drewniane wnętrze. */
+.btn {
+  border-style: solid;
+  border-width: 14px 14px 14px 14px;        /* góra prawa dół lewa */
+  border-image-source: url("assets/ui/btn-wood.png");
+  border-image-slice: 22 20 22 18 fill;     /* ADJUST: ile px źródła to ramka */
+  border-image-repeat: stretch;
+  border-image-width: auto;
+  border-radius: 0;
+  image-rendering: pixelated;
+}
+
+/* Pole tekstowe: przezroczyste tło + prosta drewniana obwódka (bez 9-slice,
+   żeby nie było szarego prostokąta ani zniekształceń). */
+.add-team input {
+  border-style: solid;
+  border-width: 14px 14px 14px 14px;        /* góra prawa dół lewa */
+  border-image-source: url("assets/ui/btn-wood.png");
+  border-image-slice: 22 20 22 18 fill;     /* ADJUST: ile px źródła to ramka */
+  border-image-repeat: stretch;
+  border-image-width: auto;
+  border-radius: 0;
+  image-rendering: pixelated;
+}
+
+/* Girlanda lampek — pasek powtarzany poziomo (assets/decor/lights.png). */
+.lights {
+  height: 28px;
+  margin: 2px 0 12px;
+  background: url("assets/decor/lights.png") repeat-x center / auto 100%;
+  image-rendering: pixelated;
+}
+
+/* Gwiazda zwycięzcy w podsumowaniu (zastępuje znak ★). */
+.winner-star {
+  height: 2em;
+  vertical-align: -0.15em;
+  margin: 0 0.15em;
+  image-rendering: pixelated;
+}
+
+.btn {
+  min-height: 48px;              /* ramka zjada wysokość — trzymamy ≥44px (NFR-02) */
+  background: transparent;       /* wnętrze daje grafika przycisku (fill) */
+  color: #ffe9c7;                /* ciepły kremowy tekst */
+  font-weight: 600;
+}
+
+/* Czerwony przycisk (btn-red.png 86x26) — akcja główna i komunikat „Koniec czasu". */
+.btn-primary,
+.time-up {
+  border-style: solid;
+  border-width: 6px 14px 6px 14px;
+  border-image-source: url("assets/ui/btn-red.png");
+  border-image-slice: 6 14 6 14 fill;
+  border-image-repeat: stretch;
+  border-radius: 0;
+  image-rendering: pixelated;
+  background: transparent;
+  color: #fff;
+  filter: none;
+}
+
+/* Zielony przycisk (btn-green.png 86x26) — WSZYSTKIE przyciski czasu rundy. */
+.duration-btn {
+  border-image-source: url("assets/ui/btn-green.png");
+  border-image-slice: 6 14 6 14 fill;
+  border-width: 6px 14px 6px 14px;
+  border-image-repeat: stretch;
+  color: #fff;
+}
+/* Aktywny czas — tylko rozjaśnienie. Tło przezroczyste, by zielone tło z
+   styles.css (var(--accent-2)) nie przebijało przez narożniki pigułki. */
+.duration-btn.is-active {
+  background: transparent;
+  box-shadow: none;
+  filter: brightness(1.18) saturate(1.1);
+}
+
+.add-team input {
+  min-height: 48px;
+  background: transparent;
+  color: #f4f9ff;
+}
+.add-team input::placeholder { color: #ffe9c7; }
+
+/* ===================== AKCENTY ===================== */
+.app-title {
+  color: #ffd166;
+  text-shadow: 2px 2px 0 #7a3b12;
+  font-weight: 700;
+}
+.timer {
+  color: #ffd166;
+  text-shadow: 2px 2px 0 #081520;
+}
+.word {
+  color: #f4f9ff;
+  text-shadow: 2px 2px 0 #081520;
+}
+.scoreboard li {
+  background: #0f2a3e;
+  text-align: center;
+  border-color: #2e7d32;
+}
+.ranking .is-winner { color: #ffd166; }
+
+/* ===================== SZYLD TYTUŁU (panel-wood 256x128) ===================== */
+/* Nagłówek wyśrodkowany — tytuł jako „bohater", przycisk pod spodem. */
+.app-header {
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+.app-title { margin: 0.25rem 0; width: 100%; text-align: center; }
+
+/* Dolny pasek: wyśrodkowany przycisk „Zakończ grę". */
+.end-bar { display: flex; justify-content: center; margin-top: 14px; }
+
+.title-sign {
+  display: block;
+  width: 75%;                 /* ~3/4 szerokości okna gry; tekst zawija się w środku */
+  margin: 0 auto;
+  box-sizing: border-box;
+  position: relative;
+  border-style: solid;
+  border-width: 26px 28px 22px 28px;      /* góra prawa dół lewa (obwódka + śnieg) */
+  border-image-source: url("assets/ui/panel-wood.png");
+  border-image-slice: 26 24 22 24 fill;   /* fill → deski widoczne pod tekstem */
+  border-image-repeat: round;             /* cukierkowe pasy kafelkują bez rozmycia */
+  border-radius: 0;
+  image-rendering: pixelated;
+  padding: 2px 20px 8px;
+  text-align: center;
+  line-height: 1.0;
+  font-size: 1.7rem;                       /* większy napis na tablicy */
+  color: #ffdf8a;                          /* ciepłe złoto */
+  text-shadow:                             /* pixelowy ciemny kontur dla czytelności */
+    -2px 0 #4a2410, 2px 0 #4a2410, 0 -2px #4a2410, 0 2px #4a2410,
+    -2px -2px #4a2410, 2px -2px #4a2410, -2px 2px #4a2410, 2px 2px #4a2410;
+}
+.title-sign.placeholder {
+  border-image: none;
+  border: 2px dashed rgba(255, 209, 102, 0.8);
+  background: rgba(255, 209, 102, 0.07);
+}
+.title-sign.placeholder::after {
+  content: "panel-wood.png";
+  position: absolute;
+  top: 2px; right: 4px;
+  font: 600 10px/1 monospace;
+  color: #ffd166;
+}
