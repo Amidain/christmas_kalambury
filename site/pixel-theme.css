@@ -1,6 +1,6 @@
 /* pixel-theme.css — świąteczna warstwa pixel art nakładana PO styles.css.
    Zawiera tylko wygląd (tło, śnieg, ramki, font, kolory). Logika i układ bez zmian.
-   Wartości oznaczone /* ADJUST */ można kręcić po obejrzeniu podglądu. */
+   Wartości oznaczone / ADJUST / można kręcić po obejrzeniu podglądu. */
 
 /* ===================== FONT (self-hosted Pixelify Sans, OFL) ===================== */
 @font-face {
@@ -9,6 +9,7 @@
   font-weight: 400;
   font-display: swap;
 }
+
 @font-face {
   font-family: "Pixelify Sans";
   src: url("assets/fonts/static/PixelifySans-Medium.ttf") format("truetype");
