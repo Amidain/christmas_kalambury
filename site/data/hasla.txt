@@ -2,22 +2,13 @@
 # Docelową listę dostarcza właściciel (H1) i podmienia ten plik bez zmian w kodzie.
 # Format: jedno hasło na linię; puste linie i linie z # są pomijane.
 
-# Święta
-bałwan
-choinka
-święty mikołaj
-lepienie pierogów
-pierwsza gwiazdka
-renifer
-bombka na choinkę
-kolęda
-łańcuch na choinkę
-prezenty pod choinką
-
 # Różne
-jazda na łyżwach
-mycie zębów
-gra w szachy
-odkurzanie dywanu
-parasol na wietrze
-żyrafa w zoo
+Pigołajki
+Trochę Cię kocham prosiałko
+Świnioooo
+Piglet! 
+Odpalaj projektor z Diuna!
+Frytki na kolacje
+Ciekawe co jutro w kalendarzu
+Paproszki
+Misiaki

@@ -28,7 +28,15 @@
   font-display: swap;
 }
 
-/* Pixelowy font dla elementów „ekspozycyjnych". Drobny tekst pomocniczy zostaje
+/* VCR OSD Mono — jeden plik, używany dla wszystkich grubości (test wyglądu). */
+@font-face {
+  font-family: "VCR OSD Mono";
+  src: url("assets/fonts/VCR_OSD_MONO.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Font dla elementów „ekspozycyjnych". Drobny tekst pomocniczy zostaje
    w systemowym foncie dla czytelności. */
 .app-title,
 h1, h2,
@@ -40,8 +48,22 @@ h1, h2,
 .ranking,
 .time-up,
 .sound-toggle {
-  font-family: "Pixelify Sans", system-ui, sans-serif;
+  font-family: "Pixelify Sans", "VCR OSD Mono", system-ui, sans-serif;
   letter-spacing: 0.02em;
+}
+
+/* Księżyc w tle po prawej stronie (assets/bg/moon.png 128x64). */
+.moon {
+  position: fixed;
+  top: 28px;
+  right: 28px;
+  width: 480px;
+  height: 240px;                /* 3× względem 160×80, proporcja 2:1 jak asset */
+  background: url("assets/bg/moon.png") no-repeat center / contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 0;                   /* w tle: za śniegiem i treścią, nad gradientem nieba */
+  opacity: 0.95;
 }
 
 /* ===================== SCENA: niebo + panorama + śnieg ===================== */
