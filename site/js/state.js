@@ -91,7 +91,9 @@ export function awardPoint(state, { teamId } = {}) {
     ...state,
     teams: state.teams.map((t) => (t.id === teamId ? { ...t, score: t.score + 1 } : t)),
     round: idleRound(),
-    lastAward: { teamId },
+    // Zapamiętaj rundę sprzed przyznania, by cofnięcie przywróciło hasło i pozwoliło
+    // wskazać właściwą drużynę zamiast tracić punkt bezpowrotnie (FR-19 — „na wypadek pomyłki").
+    lastAward: { teamId, round: state.round },
   };
 }
 
@@ -102,10 +104,11 @@ export function noOneGuessed(state) {
 
 export function undoLastAward(state) {
   if (state.round.status !== 'IDLE' || state.lastAward == null) return state; // FR-19
-  const { teamId } = state.lastAward;
+  const { teamId, round } = state.lastAward;
   return {
     ...state,
     teams: state.teams.map((t) => (t.id === teamId ? { ...t, score: Math.max(0, t.score - 1) } : t)),
+    round: round ?? state.round, // przywróć rundę „na żywo" (stan zapisany sprzed upgrade'u: brak → bez zmian)
     lastAward: null,
   };
 }
