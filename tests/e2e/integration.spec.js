@@ -35,6 +35,33 @@ test('pełny przepływ: 2 drużyny → losowanie → punkt → podsumowanie ze z
   await expect(page.locator('#ranking li').first()).toContainText('★');
 });
 
+test('cofnięcie punktu przywraca rundę i pozwala przypisać właściwej drużynie (FR-19)', async ({ page }) => {
+  await stubWords(page);
+  await page.goto('/');
+  await addTeam(page, 'Elfy');
+  await addTeam(page, 'Renifery');
+
+  await page.click('#draw-word');
+  const word = await page.locator('#word').textContent();
+
+  // pomyłka: punkt dla Elfów
+  await page.locator('#guess-buttons .guess-btn', { hasText: 'Elfy' }).click();
+  await expect(page.locator('#scoreboard li', { hasText: 'Elfy' }).locator('.team-score')).toHaveText('1');
+  await expect(page.locator('#guess-buttons .guess-btn').first()).toBeDisabled();
+
+  // cofnięcie: punkt wraca, hasło i przyciski drużyn znów aktywne
+  await page.click('#undo-award');
+  await expect(page.locator('#scoreboard li', { hasText: 'Elfy' }).locator('.team-score')).toHaveText('0');
+  await expect(page.locator('#word')).toHaveText(word);
+  await expect(page.locator('#guess-buttons .guess-btn').first()).toBeEnabled();
+  await expect(page.locator('#undo-award')).toBeDisabled();
+
+  // ponowne przypisanie właściwej drużynie
+  await page.locator('#guess-buttons .guess-btn', { hasText: 'Renifery' }).click();
+  await expect(page.locator('#scoreboard li', { hasText: 'Renifery' }).locator('.team-score')).toHaveText('1');
+  await expect(page.locator('#scoreboard li', { hasText: 'Elfy' }).locator('.team-score')).toHaveText('0');
+});
+
 test('1 drużyna: przycisk losowania nieaktywny z powodem (AC-03)', async ({ page }) => {
   await stubWords(page);
   await page.goto('/');

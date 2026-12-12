@@ -174,7 +174,8 @@ test('U-S13: awardPoint +1 →IDLE, zapis lastAward; drugi raz no-op (FR-16, EC-
   s = awardPoint(s, { teamId: id });
   assert.equal(s.round.status, 'IDLE');
   assert.equal(s.teams[0].score, 1);
-  assert.deepEqual(s.lastAward, { teamId: id });
+  assert.equal(s.lastAward.teamId, id);
+  assert.equal(s.lastAward.round.word, 'w'); // runda zachowana do ewentualnego cofnięcia (FR-19)
   assert.equal(s.round.word, null);
   const s2 = awardPoint(s, { teamId: id }); // runda już IDLE
   assert.equal(s2.teams[0].score, 1);
@@ -205,6 +206,31 @@ test('U-S16: undoLastAward cofa punkt tylko w IDLE z lastAward (FR-19)', () => {
   assert.equal(s.lastAward, null);
   // ponowne cofanie = no-op
   assert.equal(undoLastAward(s).teams[0].score, 0);
+});
+
+test('U-S16b: undoLastAward przywraca rundę i pozwala przypisać punkt ponownie (FR-19)', () => {
+  let s = running(['A', 'B'], { word: 'bałwan', now: T0 });
+  const [a, b] = s.teams.map((t) => t.id);
+  s = awardPoint(s, { teamId: a }); // pomyłka: punkt dla A
+  assert.equal(s.round.status, 'IDLE');
+  s = undoLastAward(s); // cofnięcie przywraca rundę "na żywo" z hasłem
+  assert.equal(s.round.status, 'RUNNING');
+  assert.equal(s.round.word, 'bałwan');
+  assert.equal(s.lastAward, null);
+  assert.deepEqual(s.teams.map((t) => t.score), [0, 0]);
+  // ponowne przypisanie właściwej drużynie działa
+  s = awardPoint(s, { teamId: b });
+  assert.deepEqual(s.teams.map((t) => t.score), [0, 1]);
+  assert.equal(s.round.status, 'IDLE');
+});
+
+test('U-S16c: undo po przyznaniu z TIME_UP przywraca TIME_UP (FR-19, Q4)', () => {
+  let s = timeUp(running(['A', 'B'], { word: 'w', now: T0 }));
+  const a = s.teams[0].id;
+  s = awardPoint(s, { teamId: a });
+  s = undoLastAward(s);
+  assert.equal(s.round.status, 'TIME_UP');
+  assert.equal(s.round.word, 'w');
 });
 
 test('U-S17: finishGame →FINISHED, round→IDLE, tylko przy ≥2 drużynach (FR-24)', () => {
