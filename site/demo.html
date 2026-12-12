@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalambury — podgląd motywu pixel art</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pixel-theme.css" />
+  <!-- PODGLĄD STATYCZNY: brak JS, przykładowe dane. Służy tylko do oceny wyglądu. -->
+</head>
+<body>
+  <div class="moon" aria-hidden="true"></div>
+
+  <main id="game-view" class="view" aria-label="Podgląd motywu">
+    <header class="app-header">
+      <h1 class="app-title"><span class="title-sign" data-asset="assets/ui/panel-wood.png">Świąteczne Kalambury</span></h1>
+    </header>
+
+    <section class="teams">
+      <h2>Drużyny</h2>
+      <form class="add-team" onsubmit="return false">
+        <input type="text" placeholder="Nazwa drużyny" />
+        <button type="submit" class="btn">Dodaj drużynę</button>
+      </form>
+      <ul class="scoreboard" aria-label="Tablica wyników">
+        <li><span class="team-name">Elfy</span><span class="team-score">3</span></li>
+        <li><span class="team-name">Renifery</span><span class="team-score">2</span></li>
+        <li><span class="team-name">Bałwanki</span><span class="team-score">5</span></li>
+      </ul>
+    </section>
+
+    <section class="round">
+      <fieldset class="duration">
+        <legend>Czas rundy</legend>
+        <button type="button" class="btn duration-btn is-active">2 min</button>
+        <button type="button" class="btn duration-btn">3 min</button>
+        <button type="button" class="btn duration-btn">4 min</button>
+      </fieldset>
+
+      <div class="timer" role="timer">1:23</div>
+      <p class="time-up">Koniec czasu!</p>
+
+      <div class="word">CHOINKA</div>
+      <button type="button" class="btn btn-secondary">Ukryj hasło</button>
+
+      <button type="button" class="btn btn-primary">Wygeneruj nowe hasło</button>
+    </section>
+
+    <section class="guessing">
+      <h2>Kto zgadł?</h2>
+      <ul class="guess-buttons">
+        <li><button type="button" class="btn guess-btn">Elfy</button></li>
+        <li><button type="button" class="btn guess-btn">Renifery</button></li>
+        <li><button type="button" class="btn guess-btn">Bałwanki</button></li>
+      </ul>
+      <button type="button" class="btn">Nikt nie zgadł</button>
+      <button type="button" class="btn btn-secondary">Cofnij ostatni punkt</button>
+    </section>
+
+    <!-- Girlanda przeniesiona z góry: między sekcje a dolny przycisk -->
+    <div class="lights" aria-hidden="true"></div>
+    <div class="end-bar">
+      <button type="button" class="btn btn-secondary">Zakończ grę</button>
+    </div>
+  </main>
+
+  <main class="view" aria-label="Podgląd podsumowania">
+    <h1 class="app-title">KONIEC GRY</h1>
+    <ol class="ranking">
+      <li class="is-winner">Bałwanki <img class="winner-star" src="assets/decor/star.png" alt="" aria-hidden="true" /> <span class="team-score">5 pkt</span></li>
+      <li value="2">Elfy <span class="team-score">3 pkt</span></li>
+      <li value="3">Renifery <span class="team-score">2 pkt</span></li>
+    </ol>
+    <button type="button" class="btn btn-primary">Nowa gra</button>
+  </main>
+
+  <!-- Probe: dla każdego slotu sprawdź, czy plik istnieje; jeśli nie — pokaż placeholder. -->
+  <script>
+    for (const el of document.querySelectorAll('[data-asset]')) {
+      el.classList.add('placeholder');
+      const img = new Image();
+      img.onload = () => el.classList.remove('placeholder');
+      img.src = el.dataset.asset;
+    }
+  </script>
+</body>
+</html>
