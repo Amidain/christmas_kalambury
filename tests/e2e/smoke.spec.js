@@ -4,5 +4,5 @@ import { test, expect } from '@playwright/test';
 test('smoke: strona ładuje widok gry', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#game-view')).toBeVisible();
-  await expect(page.locator('.app-title').first()).toHaveText('KALAMBURY');
+  await expect(page.locator('.app-title').first()).toHaveText('Świąteczne Kalambury');
 });

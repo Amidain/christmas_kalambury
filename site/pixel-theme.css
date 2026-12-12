@@ -29,14 +29,6 @@
   font-display: swap;
 }
 
-/* VCR OSD Mono — jeden plik, używany dla wszystkich grubości (test wyglądu). */
-@font-face {
-  font-family: "VCR OSD Mono";
-  src: url("assets/fonts/VCR_OSD_MONO.ttf") format("truetype");
-  font-weight: 400 700;
-  font-display: swap;
-}
-
 /* Font dla elementów „ekspozycyjnych". Drobny tekst pomocniczy zostaje
    w systemowym foncie dla czytelności. */
 .app-title,
@@ -49,9 +41,13 @@ h1, h2,
 .ranking,
 .time-up,
 .sound-toggle {
-  font-family: "Pixelify Sans", "VCR OSD Mono", system-ui, sans-serif;
+  font-family: "Pixelify Sans", system-ui, sans-serif;
   letter-spacing: 0.02em;
 }
+
+/* Długie nazwy drużyn w przyciskach „zgadł" muszą się łamać (grube ramki
+   btn-wood zjadają szerokość — bez tego długie słowo wypycha layout). */
+.btn { overflow-wrap: anywhere; }
 
 /* Księżyc w tle po prawej stronie (assets/bg/moon.png 128x64). */
 .moon {
