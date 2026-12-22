@@ -1,14 +1,162 @@
-# Hasła testowe do kalambur (10-20 pozycji na czas budowy i testów).
-# Docelową listę dostarcza właściciel (H1) i podmienia ten plik bez zmian w kodzie.
-# Format: jedno hasło na linię; puste linie i linie z # są pomijane.
+# Boże Narodzenie
+lepienie pierogów
+pierwsza gwiazdka
+puste miejsce przy stole
+dzielenie opłatkiem
+składanie życzeń
+karp w wannie
+kłótnia przy stole
+sianko pod obrusem
+szopka bożonarodzeniowa
+pasterka o północy
+kolędnicy z gwiazdą
+Trzej Królowie
+anioł na czubku choinki
+zawieszanie bombek
+papierowy łańcuch
+wycinanie papierowych gwiazdek
+pakowanie prezentów
+list do Mikołaja
+renifer z czerwonym nosem
+sanie Mikołaja
+Mikołaj w kominie
+skarpeta na prezenty
+kalendarz adwentowy
+wieniec adwentowy
+pieczenie pierników
+domek z piernika
+barszcz z uszkami
+śledź w occie
+śledzie w oleju
+smażony karp
+sałatka jarzynowa
+makowiec
+kutia
+jemioła
+ostrokrzew
+gwiazda betlejemska
+świąteczny sweter
+czapka Świętego Mikołaja
+mycie okien przed świętami
+Kevin sam w domu
+śpiewanie kolęd przy stole
+zmywanie po wigilii
+drzemka po obiedzie
+przejedzenie po świętach
+dwanaście potraw
+plątanie lampek choinkowych
+kolejka w sklepie przed świętami
+szukanie ukrytych prezentów
+oddawanie prezentu do sklepu
+pastuszkowie z owieczkami
+Mikołaj na nartach
+rozpakowywanie prezentów
+mikołajki
+żłóbek ze zwierzętami
+kompot z suszu
+gwiazdka z nieba
+gorączka przedświąteczna
+ryba po grecku
+# Sylwester i Nowy Rok
+odliczanie do północy
+strzelanie korkiem od szampana
+toast szampanem
+sztuczne ognie
+fajerwerki
+bal sylwestrowy
+confetti
+serpentyny
+noworoczne postanowienia
+tańczenie poloneza
+zegar wybijający północ
+czapeczka imprezowa
+trąbka imprezowa
+pocałunek o północy
+karaoke
+lanie wosku
+Kopciuszek gubi pantofelek o północy
+pożegnanie starego roku
+nowy kalendarz
+kula disco
+bąbelki w kieliszkach
+gra w planszówki
+susz owocowy
+świąteczna herbata
+goździki
+grzaniec
+anyż (akceptowane również 'ażyn' :D)
+# Zima
 
-# Różne
-Pigołajki
-Trochę Cię kocham prosiałko
-Świnioooo
-Piglet! 
-Odpalaj projektor z Diuna!
-Frytki na kolacje
-Ciekawe co jutro w kalendarzu
-Paproszki
-Misiaki
+kinder niespodzianka
+brzoskwinie w syropie
+zimowy sekret
+gołoledź
+bobslej
+lawina
+zjeżdżanie na pupie z górki
+budowanie igloo
+bitwa na śnieżki
+aniołek na śniegu
+jazda na łyżwach
+hokej na lodzie
+curling
+narciarstwo biegowe
+skoki narciarskie
+snowboard
+slalom gigant
+wyciąg narciarski
+kulig
+odśnieżanie chodnika
+skrobanie szyby
+sopel lodu
+zamarznięta kałuża
+oszroniona szyba
+kakao z piankami
+kominek
+koc i gorąca herbata
+niedźwiedź w gawrze
+pingwin
+zorza polarna
+yeti
+husky w zaprzęgu
+foka na krze
+zamieć śnieżna
+zaspa
+chuchanie w dłonie
+dzwonienie zębami
+zakładanie kombinezonu
+Dzień Świstaka
+płatek śniegu pod mikroskopem
+spacer z psem w mróz
+# Przysłowia i powiedzenia
+Święta, święta i po świętach
+Gość w dom, Bóg w dom
+spaść jak śnieg na głowę
+dmuchać na zimne
+zimna krew
+zimny prysznic
+zimna wojna
+przełamać lody
+biały kruk
+wilk w owczej skórze
+wilk syty i owca cała
+spać jak niedźwiedź
+zimne nóżki
+zima zaskoczyła drogowców
+mróz po plecach
+zimny jak lód
+biały jak śnieg
+wpaść jak śliwka w kompot
+zamiatać pod dywan
+przyjść z pustymi rękami
+czas leci
+jak w zegarku
+ptasie mleczko
+chłodna głowa
+kuć żelazo, póki gorące
+gdzie kucharek sześć, tam nie ma co jeść
+apetyt rośnie w miarę jedzenia
+przez żołądek do serca
+wszędzie dobrze, ale w domu najlepiej
+nie święci garnki lepią
+bóg się rodzi noc truchleje

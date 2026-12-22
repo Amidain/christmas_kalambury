@@ -26,6 +26,10 @@ html, body {
 
 body { overflow-x: hidden; }
 
+/* Kontrolki formularza nie dziedziczą czcionki z <body> — wymuszamy ją,
+   by przyciski i pola miały tę samą czytelną, systemową czcionkę co reszta. */
+button, input, select, textarea { font-family: inherit; }
+
 .view {
   max-width: 560px;
   margin: 0 auto;

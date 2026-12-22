@@ -116,6 +116,46 @@ async function retryWords() {
 }
 
 // --- Dźwięk końca czasu (FR-14) ---
+// Własny plik MP3 jako główny dźwięk; syntetyczny beep jako zapas,
+// gdyby pliku nie było lub przeglądarka odmówiła odtworzenia.
+const TIME_UP_SOUND_URL = 'assets/audio/its_timeeeeee.mp3';
+const timeUpAudio = new Audio(TIME_UP_SOUND_URL);
+timeUpAudio.preload = 'auto';
+timeUpAudio.volume = 0.8;
+
+// Odblokowanie audio (autoplay policy): przeglądarka pozwala programowo
+// odtworzyć dźwięk dopiero, gdy element był już uruchomiony w geście użytkownika.
+// Koniec rundy wypada minuty po kliknięciu „losuj", więc pierwsze play() bywa
+// blokowane. „Primujemy" element przy pierwszej interakcji (odtwórz→pauza), by
+// późniejsze play() na koniec czasu zawsze zadziałało.
+let audioUnlocked = false;
+function unlockAudio() {
+  if (audioUnlocked) return;
+  const p = timeUpAudio.play();
+  if (p && typeof p.then === 'function') {
+    p.then(() => {
+      timeUpAudio.pause();
+      timeUpAudio.currentTime = 0;
+      audioUnlocked = true;
+      window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('keydown', unlockAudio);
+    }).catch(() => { /* spróbujemy ponownie przy kolejnym geście */ });
+  }
+}
+window.addEventListener('pointerdown', unlockAudio);
+window.addEventListener('keydown', unlockAudio);
+
+function playTimeUpSound() {
+  try {
+    timeUpAudio.currentTime = 0;
+    const p = timeUpAudio.play();
+    // Jeśli odtworzenie się nie powiedzie (brak pliku, blokada autoplay) → beep.
+    if (p && typeof p.catch === 'function') p.then(()=>console.log('[SND] MP3 OK unlocked=',audioUnlocked)).catch((e) => { console.log('[SND] REJECTED->beep unlocked=',audioUnlocked,e.name); playBeep(); });
+  } catch {
+    playBeep();
+  }
+}
+
 function playBeep() {
   try {
     const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -141,7 +181,7 @@ export async function init() {
   ticker = createTicker({
     onTick: () => renderNow(),
     onExpire: () => {
-      if (current.soundEnabled) playBeep();
+      if (current.soundEnabled) playTimeUpSound();
       dispatch('timeUp');
     },
     now,
