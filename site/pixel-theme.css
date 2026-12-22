@@ -29,18 +29,10 @@
   font-display: swap;
 }
 
-/* Font dla elementów „ekspozycyjnych". Drobny tekst pomocniczy zostaje
-   w systemowym foncie dla czytelności. */
-.app-title,
-h1, h2,
-.btn,
-.timer,
-.word,
-.duration legend,
-.team-name, .team-score,
-.ranking,
-.time-up,
-.sound-toggle {
+/* Pixelowa czcionka TYLKO dla nagłówka (szyld tytułu). Pozostałe teksty —
+   przyciski, zegar, hasła, nazwy drużyn, nagłówki sekcji itd. — używają
+   systemowej czcionki dla czytelności (wiele znaków Pixelify jest nieczytelnych). */
+.app-title {
   font-family: "Pixelify Sans", system-ui, sans-serif;
   letter-spacing: 0.02em;
 }
@@ -240,7 +232,12 @@ body::after {
   align-items: center;
   gap: 0.6rem;
 }
-.app-title { margin: 0.25rem 0; width: 100%; text-align: center; }
+.app-title {
+  margin: 0.25rem 0;
+  width: 100%;
+  text-align: center;
+  container-type: inline-size;   /* szyld skaluje się względem szerokości nagłówka */
+}
 
 /* Dolny pasek: wyśrodkowany przycisk „Zakończ grę". */
 .end-bar { display: flex; justify-content: center; margin-top: 14px; }
@@ -261,7 +258,10 @@ body::after {
   padding: 2px 20px 8px;
   text-align: center;
   line-height: 1.0;
-  font-size: 1.7rem;                       /* większy napis na tablicy */
+  /* Napis skaluje się wraz z szyldem: na wąskich ekranach (np. Galaxy S20 FE)
+     maleje, by zmieścić się w drewnianej ramce; na szerokich trzyma 1.7rem. */
+  font-size: clamp(0.95rem, 7cqi, 1.7rem);
+  overflow-wrap: anywhere;                  /* dłuższe słowo nie wyjdzie poza ramkę */
   color: #ffdf8a;                          /* ciepłe złoto */
   text-shadow:                             /* pixelowy ciemny kontur dla czytelności */
     -2px 0 #4a2410, 2px 0 #4a2410, 0 -2px #4a2410, 0 2px #4a2410,
